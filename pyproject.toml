@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "linux-dnat-bridge"
+version = "0.4.0.dev0"
+description = "Persistent Linux DNAT management and connectivity intelligence"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+license = {text = "MIT"}
+authors = [{name = "Christoph Komenda"}]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Topic :: System :: Networking",
+]
+
+[project.urls]
+Homepage = "https://github.com/ChristophKomenda/linux-dnat-bridge"
+Issues = "https://github.com/ChristophKomenda/linux-dnat-bridge/issues"
+
+[project.scripts]
+linux-dnat-bridge = "linux_dnat_bridge.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

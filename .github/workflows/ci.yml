@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12", "3.13", "3.14"]
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Compile
+        run: python -m compileall -q src tests
+
+      - name: Regression tests
+        run: PYTHONPATH=src python -m unittest discover -s tests -v
+
+      - name: Validate example
+        run: |
+          PYTHONPATH=src python -m linux_dnat_bridge \
+            --config examples/config.toml validate
+
+      - name: Dry-run plan
+        run: |
+          PYTHONPATH=src python -m linux_dnat_bridge \
+            --config examples/config.toml plan
