@@ -9,3 +9,9 @@ persistent user-facing rollback history. Ownership comments are not authenticati
 Concurrent external firewall changes are not serialized by the application lock.
 The included systemd units are examples, not installed or validated automatically.
 No automatic backend switching. Existing connections may retain conntrack state.
+
+## Stable package scope
+
+The 0.4.0 package includes this runtime as an experimental opt-in feature only.
+Stable packaging does not promote the runtime or example systemd units to
+production-ready status. MQTT and Home Assistant discovery are not included.
