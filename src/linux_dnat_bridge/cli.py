@@ -7,7 +7,7 @@ import sys
 
 from . import __version__
 from .config import ConfigError, load_config
-from .firewall import FirewallError, IptablesBackend
+from .firewall import FirewallError, resolve_backend
 
 
 def main(argv=None) -> int:
@@ -39,7 +39,7 @@ def main(argv=None) -> int:
 
     commands.add_parser(
         "inspect",
-        help="Inspect existing iptables rules",
+        help="Inspect existing firewall rules",
     )
 
     commands.add_parser(
@@ -56,15 +56,8 @@ def main(argv=None) -> int:
         return 2
 
     if args.command in ("inspect", "firewall-plan"):
-        if config.backend not in ("auto", "iptables"):
-            print(
-                "Backend not yet implemented",
-                file=sys.stderr,
-            )
-            return 2
-
         try:
-            backend = IptablesBackend()
+            backend = resolve_backend(config.backend)
             snapshot = backend.inspect()
 
             result = (

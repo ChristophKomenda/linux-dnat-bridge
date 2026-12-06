@@ -1,0 +1,10 @@
+schema_version = 1
+backend = "nftables"
+
+[[redirects]]
+name = "legacy-iot-device"
+source = "192.168.10.30"
+destination = "192.168.20.24"
+protocol = "tcp"
+port = 80
+enabled = true
