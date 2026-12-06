@@ -7,6 +7,7 @@ import sys
 
 from . import __version__
 from .config import ConfigError, load_config
+from .firewall import FirewallError, IptablesBackend
 
 
 def main(argv=None) -> int:
@@ -36,6 +37,16 @@ def main(argv=None) -> int:
         "plan", help="Display intended redirects without applying"
     )
 
+    commands.add_parser(
+        "inspect",
+        help="Inspect existing iptables rules",
+    )
+
+    commands.add_parser(
+        "firewall-plan",
+        help="Generate a non-executable firewall rule plan",
+    )
+
     args = parser.parse_args(argv)
 
     try:
@@ -43,6 +54,34 @@ def main(argv=None) -> int:
     except ConfigError as exc:
         print(f"Configuration error: {exc}", file=sys.stderr)
         return 2
+
+    if args.command in ("inspect", "firewall-plan"):
+        if config.backend not in ("auto", "iptables"):
+            print(
+                "Backend not yet implemented",
+                file=sys.stderr,
+            )
+            return 2
+
+        try:
+            backend = IptablesBackend()
+            snapshot = backend.inspect()
+
+            result = (
+                snapshot
+                if args.command == "inspect"
+                else backend.plan(config, snapshot)
+            )
+
+            print(json.dumps(asdict(result), indent=2))
+            return 0
+
+        except FirewallError as exc:
+            print(
+                f"Firewall error: {exc}",
+                file=sys.stderr,
+            )
+            return 3
 
     if args.command == "validate":
         print(
