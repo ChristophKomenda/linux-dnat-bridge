@@ -21,3 +21,11 @@ Version 0.4.0
 ## Development status
 
 Initial development. Not yet production-ready.
+
+## v0.4.0-rc.1 scope
+
+Read-only iptables and nftables inspection and planning, TCP diagnostics,
+SQLite history, Prometheus exposition and experimental native nftables runtime.
+See docs/runtime.md for restrictions. No production deployment is performed.
+MQTT, iptables mutation, persistent rollback and full security validation remain
+outstanding; this is not a stable release.

@@ -1,0 +1,14 @@
+[Unit]
+Description=Linux DNAT Bridge native nftables reconciliation
+After=network-online.target
+Wants=network-online.target
+[Service]
+Type=oneshot
+ExecStart=/opt/linux-dnat-bridge/venv/bin/python -m linux_dnat_bridge.runtime --config /etc/linux-dnat-bridge/config.toml apply --execute
+NoNewPrivileges=yes
+ProtectHome=yes
+ProtectSystem=strict
+ReadWritePaths=/run/lock
+CapabilityBoundingSet=CAP_NET_ADMIN
+[Install]
+WantedBy=multi-user.target

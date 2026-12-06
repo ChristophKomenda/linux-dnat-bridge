@@ -1,0 +1,7 @@
+[Unit]
+Description=Periodic DNAT reconciliation
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=5min
+[Install]
+WantedBy=timers.target
