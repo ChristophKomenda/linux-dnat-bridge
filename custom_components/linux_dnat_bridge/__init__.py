@@ -7,6 +7,7 @@ from homeassistant.helpers.aiohttp_client import (
 from .api import BridgeClient
 from .const import CONF_TOKEN, CONF_URL, PLATFORMS
 from .coordinator import BridgeCoordinator
+from .frontend import async_register_frontend
 
 
 async def async_setup_entry(hass, entry):
@@ -24,6 +25,8 @@ async def async_setup_entry(hass, entry):
     )
 
     await coordinator.async_config_entry_first_refresh()
+
+    await async_register_frontend(hass)
 
     entry.runtime_data = coordinator
 

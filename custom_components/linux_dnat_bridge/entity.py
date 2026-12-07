@@ -57,6 +57,15 @@ class BridgeEntity(CoordinatorEntity):
             )
 
     @property
+    def extra_state_attributes(self):
+        """Stable, non-secret dashboard discovery metadata."""
+        return {
+            "dnat_bridge_host_id": self.coordinator.client.host_id,
+            "dnat_bridge_redirect": self.redirect,
+            "dnat_bridge_metric": self.key,
+        }
+
+    @property
     def available(self):
         if not super().available:
             return False
