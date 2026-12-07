@@ -2,7 +2,7 @@
 
 Native custom integration for Linux DNAT Bridge.
 
-Status: development preview targeting v0.5.0.
+Status: v0.5.0-rc.1 release candidate.
 
 ## Architecture
 
@@ -27,8 +27,8 @@ No MQTT broker is required.
 ## Installation preview
 
 The repository contains a HACS-compatible custom component
-layout. HACS installation and HA runtime compatibility still
-require isolated validation before release.
+layout. Home Assistant Container runtime validation has passed.
+Full HACS installation validation remains pending.
 
 Do not install this development version on production systems.
 

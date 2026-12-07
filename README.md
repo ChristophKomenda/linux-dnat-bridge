@@ -2,29 +2,94 @@
 
 **Preserve connectivity. Detect failures. Restore confidence.**
 
-Standalone Linux tooling for host-local IPv4 destination NAT planning and connectivity diagnostics. Keep track of legacy endpoint addresses when devices move between private networks.
+Local-first Linux destination NAT planning,
+connectivity diagnostics and infrastructure intelligence.
 
-## v0.4.0 scope
+Keep track of legacy endpoint connectivity when
+devices move between private networks.
 
-- Versioned TOML configuration and validation; TCP/UDP port-specific RFC1918 IPv4 redirects.
-- Read-only iptables and native nftables inspection and illustrative rule plans.
-- One-shot TCP connectivity diagnostics, optional SQLite observations (30-day retention on write), and Prometheus exposition text.
-- Experimental, explicitly enabled native nftables apply/remove runtime using atomic kernel batches and a dedicated table. Not a general-purpose firewall manager.
-- Example systemd service and timer for experimental reconciliation; installation is manual and not validated as a service lifecycle.
+[Releases](https://github.com/ChristophKomenda/linux-dnat-bridge/releases)
+· [Home Assistant](docs/home-assistant.md)
+· [Dashboard](docs/dashboard.md)
+· [Security](SECURITY.md)
 
-No runtime Python dependencies. Python 3.11+ on Linux. No Home Assistant, MQTT, cloud account or broker required.
+## Stay connected. Stay aware. Stay prepared.
 
-## Install and try
+- **Preserve connectivity:** plan host-local IPv4
+  redirects for private network environments.
+- **Detect failures:** compare direct and redirected
+  TCP endpoint observations.
+- **Understand instability:** inspect historical
+  observations, flapping and observed outages.
+- **Restore confidence:** follow connectivity recovery
+  through native Home Assistant entities and dashboards.
 
-Download the wheel from the GitHub release and install in a virtual environment:
+## One project. Two complementary workflows.
+
+### Standalone Linux tooling
+
+- Versioned TOML configuration.
+- Strict RFC1918 IPv4 redirect validation.
+- Read-only iptables and nftables inspection.
+- Illustrative firewall planning.
+- TCP connectivity diagnostics.
+- SQLite observation history.
+- Prometheus exposition text.
+- Experimental native nftables transactions.
+
+Python 3.11+ on Linux.
+
+No mandatory runtime Python dependencies.
+No Home Assistant or MQTT broker required.
+
+### Home Assistant connectivity intelligence
+
+- Native custom integration.
+- Secure read-only HTTPS diagnostics API.
+- UI configuration.
+- Multiple monitored hosts.
+- Dynamic entity discovery.
+- Stable host and redirect identities.
+- Configurable polling.
+- Native connectivity dashboard.
+- English and German interface.
+- Explicit stale and unavailable states.
+- Failure-first diagnostic presentation.
+
+No cloud account required.
+
+## Architecture
+
+    Linux host
+      |
+      +-- Configuration and firewall inspection
+      +-- Connectivity diagnostics
+      +-- SQLite observation history
+      +-- Atomic diagnostic snapshots
+      |
+      +-- Read-only HTTPS API
+              |
+              +-- Home Assistant integration
+                      |
+                      +-- Native entities
+                      +-- Connectivity dashboard
+                      +-- User-defined automations
+
+Home Assistant never modifies firewall rules.
+
+## Quick start
+
+Download the wheel from the GitHub release
+and install it into a dedicated virtual environment.
 
 ```sh
 python3 -m venv .venv
-.venv/bin/python -m pip install ./linux_dnat_bridge-0.4.0-py3-none-any.whl
+.venv/bin/python -m pip install ./linux_dnat_bridge-0.5.0rc1-py3-none-any.whl
 .venv/bin/linux-dnat-bridge --version
 ```
 
-Copy `examples/config.toml` from the repository and adjust addresses and ports to your own environment.
+Copy examples/config.toml from the repository
+and adjust addresses and ports to your environment.
 
 ```sh
 .venv/bin/linux-dnat-bridge --config config.toml validate
@@ -32,14 +97,95 @@ Copy `examples/config.toml` from the repository and adjust addresses and ports t
 .venv/bin/python -m linux_dnat_bridge.diagnostics --config config.toml
 ```
 
-Firewall inspection requires appropriate privileges. See [firewall design](docs/firewall-engine.md), [nftables](docs/nftables.md), [diagnostics](docs/connectivity.md) and [runtime limitations](docs/runtime.md).
+## Home Assistant
 
-## Safety and limitations
+Target compatibility: Home Assistant 2026.11 or newer.
 
-The regular CLI does not change firewall rules. Plans are illustrative, not verified executable transactions. The experimental runtime must be explicitly invoked with `--execute` and an explicit nftables backend, from a trusted root-owned installation. It refuses foreign IPv4/inet OUTPUT NAT chains, including common Docker setups. Do not use it to migrate an existing production rule. It has no persistent rollback history, no complete external firewall coordination and no writing iptables backend. Existing connections may retain conntrack state. Do not treat ownership comments as authentication. No IP forwarding, inbound port publishing or Layer-2 bridging is provided.
+Requires a trusted HTTPS certificate, persistent host
+identity and a read-only API token.
 
-TCP reachability does not establish device identity or application health; UDP diagnostics are unsupported. Prometheus output is text, not a hosted exporter. The version number does not imply production readiness of the experimental runtime.
+See the [integration documentation](docs/home-assistant.md)
+and [dashboard setup guide](docs/dashboard.md).
 
-MQTT and Home Assistant integration are outside this release's scope. See [SECURITY.md](SECURITY.md) for reporting and [CHANGELOG.md](CHANGELOG.md) for changes.
+HACS-compatible metadata is included.
+Full HACS installation validation remains pending.
 
-MIT license.
+## Quality and validation
+
+The release candidate builds on:
+
+| Validation area | Checks |
+|---|---:|
+| Linux core regression | 152 |
+| Home Assistant client contract | 20 |
+| Frontend contract | 18 |
+| Initial HA runtime validation | 28 |
+| Chromium browser validation | 72 |
+| Dashboard HA runtime regression | 14 |
+
+Runtime and browser counts include repeated checks
+across supported test environments.
+
+Validation evidence:
+
+- [Home Assistant runtime](docs/validation/home-assistant-runtime.md)
+- [Browser validation](docs/validation/dashboard-browser.json)
+- [Dashboard resource validation](docs/validation/dashboard-ha-runtime.json)
+
+## Security and safety
+
+Local-first and read-only monitoring by design.
+
+- Verified HTTPS for Home Assistant API access.
+- Bearer authentication.
+- Stable host identity checks.
+- Bounded API responses and connection limits.
+- No API credentials in dashboard JavaScript.
+- No remote firewall mutation through the diagnostics API.
+
+Experimental native nftables mutation must be
+explicitly enabled. It is not recommended for
+production firewall migration.
+
+The experimental runtime is not a general-purpose
+firewall manager and does not provide complete
+external firewall coordination or persistent rollback
+history.
+
+Existing connections may retain conntrack state.
+
+TCP reachability does not establish device identity,
+application health or NAT rule ownership.
+
+Sample success rate is not continuous uptime.
+UDP diagnostics are unsupported.
+
+## Release status
+
+v0.5.0-rc.1 is a release candidate.
+
+Home Assistant Container 2026.11.1 and 2026.12.0
+have been tested with synthetic observations on ARM64.
+
+HACS installation, Home Assistant OS, integrated
+Lovelace browser rendering, additional lifecycle
+tests and production service deployment remain
+separate validation requirements.
+
+MQTT and Infrastructure NOC integration are
+planned for future development.
+
+## Documentation
+
+- [Firewall architecture](docs/firewall-engine.md)
+- [Native nftables backend](docs/nftables.md)
+- [Connectivity diagnostics](docs/connectivity.md)
+- [Runtime limitations](docs/runtime.md)
+- [Home Assistant](docs/home-assistant.md)
+- [Dashboard](docs/dashboard.md)
+- [Changelog](CHANGELOG.md)
+- [Security policy](SECURITY.md)
+
+## License
+
+MIT.
