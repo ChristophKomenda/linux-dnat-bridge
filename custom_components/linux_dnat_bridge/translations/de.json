@@ -1,0 +1,47 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Linux DNAT Bridge verbinden",
+        "data": {
+          "url": "HTTPS-Serveradresse",
+          "token": "API-Token"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Linux DNAT Bridge verbinden",
+        "data": {
+          "url": "HTTPS-Serveradresse",
+          "token": "API-Token"
+        }
+      },
+      "reconfigure": {
+        "title": "Linux DNAT Bridge verbinden",
+        "data": {
+          "url": "HTTPS-Serveradresse",
+          "token": "API-Token"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Keine sichere Verbindung möglich.",
+      "invalid_auth": "Der API-Token wurde abgelehnt.",
+      "invalid_api": "Ungültige oder nicht unterstützte Diagnose-API."
+    },
+    "abort": {
+      "already_configured": "Diese Bridge ist bereits eingerichtet.",
+      "wrong_host": "Der Server hat eine andere Host-Identität.",
+      "reauth_successful": "Authentifizierung aktualisiert.",
+      "reconfigure_successful": "Konfiguration aktualisiert."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "scan_interval": "Abfrageintervall (Sekunden)"
+        }
+      }
+    }
+  }
+}
