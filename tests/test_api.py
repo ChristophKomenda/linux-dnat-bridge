@@ -95,6 +95,57 @@ class ApiTests(unittest.TestCase):
         self.assertEqual(body["host_id"], HOST_ID)
         self.assertTrue(body["data"]["read_only"])
 
+
+    def test_intelligence_endpoint(self):
+        status, body = self.request("/api/v1/intelligence")
+
+        self.assertEqual(status, 200)
+        self.assertEqual(body["api_version"], 1)
+        self.assertEqual(body["host_id"], HOST_ID)
+
+        data = body["data"]
+
+        self.assertEqual(data["history_status"], "disabled")
+        self.assertEqual(data["summary"]["healthy_count"], 1)
+
+    def test_history_endpoint(self):
+        status, body = self.request("/api/v1/history")
+
+        self.assertEqual(status, 200)
+        self.assertEqual(body["data"]["observations"], [])
+
+    def test_intelligence_auth_required(self):
+        self.assertEqual(
+            self.request("/api/v1/intelligence", None)[0],
+            401,
+        )
+
+    def test_history_auth_required(self):
+        self.assertEqual(
+            self.request("/api/v1/history", None)[0],
+            401,
+        )
+
+    def test_history_mutation_rejected(self):
+        self.assertEqual(
+            self.request(
+                "/api/v1/history", method="DELETE"
+            )[0],
+            405,
+        )
+
+    def test_intelligence_stale(self):
+        self.report["observed_at"] -= 3600
+
+        write_snapshot(self.path, self.report)
+
+        status, body = self.request("/api/v1/intelligence")
+
+        self.assertEqual(status, 200)
+        self.assertEqual(
+            body["data"]["summary"]["stale_count"], 1
+        )
+
     def test_missing_auth(self):
         self.assertEqual(
             self.request("/api/v1/info", None)[0], 401

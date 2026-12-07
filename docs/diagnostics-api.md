@@ -60,3 +60,16 @@ The development API is not yet a production-supported service.
 Historical diagnostics, intelligence, native Home Assistant
 integration, MQTT discovery and production service lifecycle
 validation are not part of this initial implementation.
+
+## Historical diagnostics extension
+
+The API additionally supports:
+
+- GET /api/v1/history
+- GET /api/v1/intelligence
+
+These endpoints are authenticated and read-only.
+Use --history to enable access to existing local history.
+
+See [Connectivity Intelligence](connectivity-intelligence.md)
+for semantics, limits and failure handling.

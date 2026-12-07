@@ -13,6 +13,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 
 from . import __version__
+from .intelligence import analyze, historical_report
 
 API_VERSION = 1
 MAX_SNAPSHOT_BYTES = 2 * 1024 * 1024
@@ -208,7 +209,7 @@ class DiagnosticsServer(HTTPServer):
         return connection, address
 
 
-def make_handler(snapshot_path, host_id, token, stale_after=300):
+def make_handler(snapshot_path, host_id, token, stale_after=300, history_path=None):
     host_id = validate_host_id(host_id)
     token = validate_token(token)
     expected_auth = ("Bearer " + token).encode("ascii")
@@ -269,6 +270,8 @@ def make_handler(snapshot_path, host_id, token, stale_after=300):
                         "snapshot",
                         "health",
                         "redirects",
+                        "history",
+                        "intelligence",
                     ],
                 }))
 
@@ -276,6 +279,8 @@ def make_handler(snapshot_path, host_id, token, stale_after=300):
                 "/api/v1/health",
                 "/api/v1/redirects",
                 "/api/v1/diagnostics",
+                "/api/v1/history",
+                "/api/v1/intelligence",
             }:
                 return self.send_json(
                     404, {"error": "not_found"}
@@ -298,6 +303,13 @@ def make_handler(snapshot_path, host_id, token, stale_after=300):
                     "stale": health["status"] == "stale",
                     "redirects": report["redirects"],
                 }
+            elif self.path == "/api/v1/history":
+                data = historical_report(report, history_path)
+            elif self.path == "/api/v1/intelligence":
+                data = analyze(
+                    report, history_path,
+                    stale=health["status"] == "stale",
+                )
             else:
                 data = {
                     "health": health,
@@ -327,6 +339,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--snapshot", required=True, type=Path)
     parser.add_argument("--host-id", required=True)
+    parser.add_argument("--history", type=Path)
     parser.add_argument("--port", type=int, default=9110)
     parser.add_argument("--stale-after", type=int, default=300)
     args = parser.parse_args(argv)
@@ -343,6 +356,7 @@ def main(argv=None):
             args.host_id,
             os.environ.get("DNAT_BRIDGE_API_TOKEN"),
             args.stale_after,
+            history_path=args.history,
         )
     except (ValueError, TypeError):
         parser.error("Invalid API configuration")
