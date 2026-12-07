@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport"
+      content="width=device-width, initial-scale=1">
+
+<title>Linux DNAT Bridge Browser Validation</title>
+
+<style>
+  :root {
+    --primary-text-color: #212121;
+    --secondary-text-color: #666;
+    --primary-color: #03a9f4;
+    --card-background-color: #fff;
+    --secondary-background-color: #eee;
+    --divider-color: #ddd;
+    --success-color: #388e3c;
+    --error-color: #d32f2f;
+    --warning-color: #d97706;
+  }
+
+  body {
+    margin: 0;
+    padding: 12px;
+    font-family: sans-serif;
+    background: var(--secondary-background-color);
+  }
+
+  ha-card {
+    display: block;
+    background: var(--card-background-color);
+    border-radius: 12px;
+  }
+
+  #mount {
+    max-width: 800px;
+    margin: auto;
+  }
+
+  #results {
+    white-space: pre-wrap;
+  }
+</style>
+</head>
+
+<body>
+<div id="mount"></div>
+<pre id="results">RUNNING</pre>
+
+<script type="module">
+
+/* DASHBOARD_SOURCE */
+
+const results = [];
+const errors = [];
+
+window.addEventListener("error", event => {
+  errors.push(event.message || "Window error");
+});
+
+window.addEventListener(
+  "unhandledrejection",
+  event => errors.push(String(event.reason))
+);
+
+const A = "00000000-0000-0000-0000-000000000001";
+const B = "00000000-0000-0000-0000-000000000002";
+
+function check(name, condition) {
+  results.push({
+    test: name,
+    status: condition ? "passed" : "failed"
+  });
+
+  if (!condition) {
+    throw new Error(name);
+  }
+}
+
+function fixture(
+  hostStatus = "healthy",
+  count = 3,
+  secondHost = false
+) {
+  const states = {};
+  let sequence = 0;
+
+  function add(host, metric, state, redirect = null) {
+    const entityId = `sensor.fixture_${++sequence}`;
+
+    states[entityId] = {
+      entity_id: entityId,
+      state: String(state),
+      attributes: {
+        dnat_bridge_host_id: host,
+        dnat_bridge_metric: metric,
+        dnat_bridge_redirect: redirect
+      }
+    };
+  }
+
+  function build(host, status, redirects) {
+    const stale = status === "stale";
+    const failed = status === "degraded";
+
+    add(host, "health", status);
+
+    add(host, "monitored_count",
+      stale ? "unknown" : redirects);
+
+    add(host, "healthy_count",
+      stale ? "unknown" : redirects - Number(failed));
+
+    add(host, "failed_count",
+      stale ? "unknown" : Number(failed));
+
+    add(host, "redirect_count", redirects);
+
+    add(host, "snapshot_age_seconds",
+      stale ? 3600 : 12);
+
+    add(host, "history_status", "available");
+
+    for (let i = 0; i < redirects; i++) {
+      const name = i === 0
+        ? "heating_gateway"
+        : `endpoint_${i}`;
+
+      const broken = failed && i === 0;
+
+      add(host, "status",
+        stale ? "unavailable"
+          : broken ? "alias_unreachable"
+          : "both_reachable",
+        name);
+
+      add(host, "direct_reachable",
+        stale ? "unavailable" : "on", name);
+
+      add(host, "alias_reachable",
+        stale ? "unavailable"
+          : broken ? "off" : "on",
+        name);
+
+      add(host, "direct_latency",
+        stale ? "unavailable" : 2.4, name);
+
+      add(host, "alias_latency",
+        stale || broken ? "unavailable" : 2.8,
+        name);
+
+      add(host, "sample_success_rate_percent",
+        stale ? "unavailable" : 99.8, name);
+
+      add(host, "sample_count", 100, name);
+      add(host, "transitions_last_hour", 0, name);
+
+      add(host, "observed_outage_seconds",
+        broken ? 60 : "unknown", name);
+
+      add(host, "flapping", "off", name);
+      add(host, "recovery", "off", name);
+    }
+  }
+
+  build(A, hostStatus, count);
+
+  if (secondHost) {
+    build(B, "healthy", 1);
+  }
+
+  return states;
+}
+
+const mount = document.getElementById("mount");
+
+const card = document.createElement(
+  "linux-dnat-bridge-card"
+);
+
+mount.append(card);
+
+card.setConfig({
+  title: "Connectivity Intelligence"
+});
+
+const root = card.shadowRoot;
+
+const text = () => root.textContent;
+
+const update = (states, language = "en") => {
+  card.hass = { states, language };
+};
+
+try {
+
+  check(
+    "Custom card registration",
+    !!customElements.get("linux-dnat-bridge-card")
+  );
+
+  update({});
+
+  check(
+    "Empty state guidance",
+    text().includes("No Linux DNAT Bridge entities")
+  );
+
+  update(fixture());
+
+  check(
+    "Healthy overview",
+    text().includes("Operational")
+  );
+
+  check(
+    "Healthy counter",
+    text().includes("3 / 3")
+  );
+
+  check(
+    "Three discovered redirects",
+    root.querySelectorAll("details").length === 3
+  );
+
+  const first = root.querySelector("details");
+  first.querySelector("summary").click();
+
+  await new Promise(resolve => setTimeout(resolve, 50));
+
+  check(
+    "Expandable diagnostics",
+    first.open
+  );
+
+  check(
+    "Latency rendered",
+    first.textContent.includes("2.4 ms")
+  );
+
+  update(fixture("healthy", 4));
+
+  check(
+    "Dynamic redirect discovery",
+    root.querySelectorAll("details").length === 4
+  );
+
+  update(fixture("degraded"));
+
+  check(
+    "Failure warning rendered",
+    text().includes(
+      "One or more endpoint pairs"
+    )
+  );
+
+  check(
+    "Failure-first ordering",
+    root.querySelector("details")
+      .textContent.includes("heating_gateway")
+  );
+
+  update(fixture("stale"));
+
+  check(
+    "Stale warning rendered",
+    text().includes("Stale observations")
+  );
+
+  check(
+    "Stale counters suppressed",
+    !root.querySelector(".grid")
+      .textContent.includes("3 / 3")
+  );
+
+  check(
+    "Stale latency suppressed",
+    !root.querySelector(".details")
+      .textContent.includes("2.4 ms")
+  );
+
+  update(fixture("healthy", 3, true));
+
+  const selector = root.querySelector("select");
+
+  check(
+    "Multi-host selector rendered",
+    selector && selector.options.length === 2
+  );
+
+  check(
+    "Accessible host selector",
+    !!selector.getAttribute("aria-label")
+  );
+
+  selector.value = B;
+
+  selector.dispatchEvent(
+    new Event("change", { bubbles: true })
+  );
+
+  check(
+    "Host selection isolates redirects",
+    root.querySelectorAll("details").length === 1
+  );
+
+  check(
+    "Host selection preserves focus",
+    root.activeElement === root.querySelector("select")
+  );
+
+  update(fixture("healthy", 3, true), "de");
+
+  check(
+    "German localization",
+    text().includes("Betriebsbereit")
+  );
+
+  card.setConfig({ host_id: A });
+
+  check(
+    "Configured host filtering",
+    root.querySelectorAll("details").length === 3 &&
+    !root.querySelector("select")
+  );
+
+  card.setConfig({
+    host_id: "missing-host"
+  });
+
+  check(
+    "Missing configured host warning",
+    text().includes(
+      "Der konfigurierte Host ist nicht verfügbar"
+    )
+  );
+
+  card.setConfig({
+    title: "<img src=x onerror=alert(1)>",
+    host_id: A
+  });
+
+  check(
+    "User text is not interpreted as HTML",
+    root.querySelector("h2").textContent ===
+      "<img src=x onerror=alert(1)>" &&
+    root.querySelectorAll("img").length === 0
+  );
+
+  card.setConfig({
+    title: "Connectivity Intelligence",
+    host_id: A
+  });
+
+  update(fixture("healthy"), "en");
+
+  document.documentElement.style.setProperty(
+    "--primary-text-color", "#eeeeee"
+  );
+
+  document.documentElement.style.setProperty(
+    "--card-background-color", "#202124"
+  );
+
+  check(
+    "Theme text color inherited",
+    getComputedStyle(card).color ===
+      "rgb(238, 238, 238)"
+  );
+
+  check(
+    "Responsive layout without horizontal overflow",
+    root.querySelector("ha-card").scrollWidth <=
+      root.querySelector("ha-card").clientWidth + 2
+  );
+
+  await new Promise(resolve => setTimeout(resolve, 50));
+
+  check(
+    "No uncaught JavaScript errors",
+    errors.length === 0
+  );
+
+} catch (error) {
+
+  results.push({
+    test: "Browser harness execution",
+    status: "failed",
+    error: String(error)
+  });
+
+}
+
+document.getElementById("results").textContent =
+  "RESULT_JSON=" + JSON.stringify(results);
+
+document.body.dataset.result =
+  results.every(result => result.status === "passed")
+    ? "PASS" : "FAIL";
+
+</script>
+</body>
+</html>

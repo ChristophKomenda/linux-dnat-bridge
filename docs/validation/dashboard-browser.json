@@ -1,0 +1,317 @@
+{
+  "schema_version": 1,
+  "validation_date": "2026-12-07",
+  "tested_dashboard_commit": "a598adada5f08cbd6bb075865e93921ed729bb08",
+  "browser": "Chromium 156.0.8078.114 built on Debian GNU/Linux 13 (trixie)",
+  "environment": "Standalone Chromium DOM harness",
+  "fixture_type": "synthetic Home Assistant states",
+  "viewports": {
+    "360": {
+      "passed": 24,
+      "failed": 0,
+      "checks": [
+        {
+          "test": "Custom card registration",
+          "status": "passed"
+        },
+        {
+          "test": "Empty state guidance",
+          "status": "passed"
+        },
+        {
+          "test": "Healthy overview",
+          "status": "passed"
+        },
+        {
+          "test": "Healthy counter",
+          "status": "passed"
+        },
+        {
+          "test": "Three discovered redirects",
+          "status": "passed"
+        },
+        {
+          "test": "Expandable diagnostics",
+          "status": "passed"
+        },
+        {
+          "test": "Latency rendered",
+          "status": "passed"
+        },
+        {
+          "test": "Dynamic redirect discovery",
+          "status": "passed"
+        },
+        {
+          "test": "Failure warning rendered",
+          "status": "passed"
+        },
+        {
+          "test": "Failure-first ordering",
+          "status": "passed"
+        },
+        {
+          "test": "Stale warning rendered",
+          "status": "passed"
+        },
+        {
+          "test": "Stale counters suppressed",
+          "status": "passed"
+        },
+        {
+          "test": "Stale latency suppressed",
+          "status": "passed"
+        },
+        {
+          "test": "Multi-host selector rendered",
+          "status": "passed"
+        },
+        {
+          "test": "Accessible host selector",
+          "status": "passed"
+        },
+        {
+          "test": "Host selection isolates redirects",
+          "status": "passed"
+        },
+        {
+          "test": "Host selection preserves focus",
+          "status": "passed"
+        },
+        {
+          "test": "German localization",
+          "status": "passed"
+        },
+        {
+          "test": "Configured host filtering",
+          "status": "passed"
+        },
+        {
+          "test": "Missing configured host warning",
+          "status": "passed"
+        },
+        {
+          "test": "User text is not interpreted as HTML",
+          "status": "passed"
+        },
+        {
+          "test": "Theme text color inherited",
+          "status": "passed"
+        },
+        {
+          "test": "Responsive layout without horizontal overflow",
+          "status": "passed"
+        },
+        {
+          "test": "No uncaught JavaScript errors",
+          "status": "passed"
+        }
+      ]
+    },
+    "768": {
+      "passed": 24,
+      "failed": 0,
+      "checks": [
+        {
+          "test": "Custom card registration",
+          "status": "passed"
+        },
+        {
+          "test": "Empty state guidance",
+          "status": "passed"
+        },
+        {
+          "test": "Healthy overview",
+          "status": "passed"
+        },
+        {
+          "test": "Healthy counter",
+          "status": "passed"
+        },
+        {
+          "test": "Three discovered redirects",
+          "status": "passed"
+        },
+        {
+          "test": "Expandable diagnostics",
+          "status": "passed"
+        },
+        {
+          "test": "Latency rendered",
+          "status": "passed"
+        },
+        {
+          "test": "Dynamic redirect discovery",
+          "status": "passed"
+        },
+        {
+          "test": "Failure warning rendered",
+          "status": "passed"
+        },
+        {
+          "test": "Failure-first ordering",
+          "status": "passed"
+        },
+        {
+          "test": "Stale warning rendered",
+          "status": "passed"
+        },
+        {
+          "test": "Stale counters suppressed",
+          "status": "passed"
+        },
+        {
+          "test": "Stale latency suppressed",
+          "status": "passed"
+        },
+        {
+          "test": "Multi-host selector rendered",
+          "status": "passed"
+        },
+        {
+          "test": "Accessible host selector",
+          "status": "passed"
+        },
+        {
+          "test": "Host selection isolates redirects",
+          "status": "passed"
+        },
+        {
+          "test": "Host selection preserves focus",
+          "status": "passed"
+        },
+        {
+          "test": "German localization",
+          "status": "passed"
+        },
+        {
+          "test": "Configured host filtering",
+          "status": "passed"
+        },
+        {
+          "test": "Missing configured host warning",
+          "status": "passed"
+        },
+        {
+          "test": "User text is not interpreted as HTML",
+          "status": "passed"
+        },
+        {
+          "test": "Theme text color inherited",
+          "status": "passed"
+        },
+        {
+          "test": "Responsive layout without horizontal overflow",
+          "status": "passed"
+        },
+        {
+          "test": "No uncaught JavaScript errors",
+          "status": "passed"
+        }
+      ]
+    },
+    "1440": {
+      "passed": 24,
+      "failed": 0,
+      "checks": [
+        {
+          "test": "Custom card registration",
+          "status": "passed"
+        },
+        {
+          "test": "Empty state guidance",
+          "status": "passed"
+        },
+        {
+          "test": "Healthy overview",
+          "status": "passed"
+        },
+        {
+          "test": "Healthy counter",
+          "status": "passed"
+        },
+        {
+          "test": "Three discovered redirects",
+          "status": "passed"
+        },
+        {
+          "test": "Expandable diagnostics",
+          "status": "passed"
+        },
+        {
+          "test": "Latency rendered",
+          "status": "passed"
+        },
+        {
+          "test": "Dynamic redirect discovery",
+          "status": "passed"
+        },
+        {
+          "test": "Failure warning rendered",
+          "status": "passed"
+        },
+        {
+          "test": "Failure-first ordering",
+          "status": "passed"
+        },
+        {
+          "test": "Stale warning rendered",
+          "status": "passed"
+        },
+        {
+          "test": "Stale counters suppressed",
+          "status": "passed"
+        },
+        {
+          "test": "Stale latency suppressed",
+          "status": "passed"
+        },
+        {
+          "test": "Multi-host selector rendered",
+          "status": "passed"
+        },
+        {
+          "test": "Accessible host selector",
+          "status": "passed"
+        },
+        {
+          "test": "Host selection isolates redirects",
+          "status": "passed"
+        },
+        {
+          "test": "Host selection preserves focus",
+          "status": "passed"
+        },
+        {
+          "test": "German localization",
+          "status": "passed"
+        },
+        {
+          "test": "Configured host filtering",
+          "status": "passed"
+        },
+        {
+          "test": "Missing configured host warning",
+          "status": "passed"
+        },
+        {
+          "test": "User text is not interpreted as HTML",
+          "status": "passed"
+        },
+        {
+          "test": "Theme text color inherited",
+          "status": "passed"
+        },
+        {
+          "test": "Responsive layout without horizontal overflow",
+          "status": "passed"
+        },
+        {
+          "test": "No uncaught JavaScript errors",
+          "status": "passed"
+        }
+      ]
+    }
+  },
+  "total_browser_checks": 72
+}

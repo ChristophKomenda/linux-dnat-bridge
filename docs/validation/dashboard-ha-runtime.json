@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "tested_commit": "a598adada5f08cbd6bb075865e93921ed729bb08",
+  "home_assistant_version": "2026.12.0",
+  "environment": "isolated Home Assistant Container",
+  "runtime_checks_passed": 14,
+  "resource": {
+    "status": "passed",
+    "http_status": 200,
+    "content_type": "text/javascript",
+    "bytes": 16796,
+    "sha256": "a3440376fa25d2ce982dcafc5f9c97e4aac230d938e4fe54b2144818b0469242"
+  },
+  "resource_integrity_verified": true,
+  "checks": [
+    {
+      "test": "Home Assistant startup",
+      "status": "passed"
+    },
+    {
+      "test": "Verified HTTPS API and host identity",
+      "status": "passed"
+    },
+    {
+      "test": "Home Assistant onboarding and authentication",
+      "status": "passed"
+    },
+    {
+      "test": "Invalid API token rejected",
+      "status": "passed"
+    },
+    {
+      "test": "Native configuration flow",
+      "status": "passed"
+    },
+    {
+      "test": "Initial device and entity discovery",
+      "status": "passed",
+      "entities": 23
+    },
+    {
+      "test": "Healthy host state",
+      "status": "passed"
+    },
+    {
+      "test": "Connectivity binary sensor",
+      "status": "passed"
+    },
+    {
+      "test": "Dynamic redirect discovery",
+      "status": "passed",
+      "entities": 47
+    },
+    {
+      "test": "Existing entity identities preserved",
+      "status": "passed"
+    },
+    {
+      "test": "Stale data protection",
+      "status": "passed"
+    },
+    {
+      "test": "Connectivity failure detection",
+      "status": "passed"
+    },
+    {
+      "test": "Connectivity state recovery",
+      "status": "passed"
+    },
+    {
+      "test": "Final registry identity consistency",
+      "status": "passed"
+    }
+  ]
+}
