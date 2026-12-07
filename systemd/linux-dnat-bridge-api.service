@@ -1,0 +1,42 @@
+[Unit]
+Description=Linux DNAT Bridge Read-only Diagnostics API
+After=network.target
+
+[Service]
+Type=simple
+User=dnatbridge
+Group=dnatbridge
+
+EnvironmentFile=/etc/linux-dnat-bridge/api.env
+
+ExecStart=/opt/linux-dnat-bridge/venv/bin/python -m linux_dnat_bridge.api --snapshot /var/lib/linux-dnat-bridge/diagnostics.json --history /var/lib/linux-dnat-bridge/history.db --host-id ${DNAT_BRIDGE_HOST_ID} --bind 127.0.0.1 --port 9110
+
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=15
+UMask=0077
+
+NoNewPrivileges=true
+CapabilityBoundingSet=
+AmbientCapabilities=
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectKernelLogs=true
+ProtectControlGroups=true
+ProtectClock=true
+RestrictSUIDSGID=true
+RestrictRealtime=true
+RestrictNamespaces=true
+LockPersonality=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+SystemCallArchitectures=native
+
+MemoryMax=128M
+TasksMax=32
+
+[Install]
+WantedBy=multi-user.target
