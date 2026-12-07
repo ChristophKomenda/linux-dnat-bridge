@@ -1,0 +1,47 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect Linux DNAT Bridge",
+        "data": {
+          "url": "HTTPS server URL",
+          "token": "API token"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Connect Linux DNAT Bridge",
+        "data": {
+          "url": "HTTPS server URL",
+          "token": "API token"
+        }
+      },
+      "reconfigure": {
+        "title": "Connect Linux DNAT Bridge",
+        "data": {
+          "url": "HTTPS server URL",
+          "token": "API token"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Unable to connect securely.",
+      "invalid_auth": "The API token was rejected.",
+      "invalid_api": "Invalid or unsupported diagnostics API."
+    },
+    "abort": {
+      "already_configured": "This bridge is already configured.",
+      "wrong_host": "The server has a different host identity.",
+      "reauth_successful": "Authentication updated.",
+      "reconfigure_successful": "Configuration updated."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "scan_interval": "Polling interval (seconds)"
+        }
+      }
+    }
+  }
+}
