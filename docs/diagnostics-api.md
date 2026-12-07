@@ -73,3 +73,13 @@ Use --history to enable access to existing local history.
 
 See [Connectivity Intelligence](connectivity-intelligence.md)
 for semantics, limits and failure handling.
+
+## Secure transport extension
+
+The default listener remains loopback-only.
+Explicit remote access is supported only with TLS
+and the --allow-remote flag.
+
+See [Secure API Transport](secure-api-transport.md)
+for certificate trust, deployment requirements,
+resource limits and service lifecycle limitations.

@@ -6,6 +6,7 @@ import json
 import math
 import os
 import re
+import signal
 import time
 import uuid
 
@@ -13,6 +14,11 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 
 from . import __version__
+from .transport import (
+    SecureDiagnosticsServer,
+    create_tls_context,
+    validate_transport,
+)
 from .intelligence import analyze, historical_report
 
 API_VERSION = 1
@@ -341,6 +347,12 @@ def main(argv=None):
     parser.add_argument("--host-id", required=True)
     parser.add_argument("--history", type=Path)
     parser.add_argument("--port", type=int, default=9110)
+    parser.add_argument("--bind", default="127.0.0.1")
+    parser.add_argument("--allow-remote", action="store_true")
+    parser.add_argument("--tls-cert", type=Path)
+    parser.add_argument("--tls-key", type=Path)
+    parser.add_argument("--max-connections", type=int, default=8)
+    parser.add_argument("--connection-timeout", type=int, default=5)
     parser.add_argument("--stale-after", type=int, default=300)
     args = parser.parse_args(argv)
 
@@ -361,10 +373,53 @@ def main(argv=None):
     except (ValueError, TypeError):
         parser.error("Invalid API configuration")
 
-    with DiagnosticsServer(
-        ("127.0.0.1", args.port), handler
-    ) as server:
-        server.serve_forever()
+    try:
+        bind = validate_transport(
+            args.bind,
+            args.tls_cert,
+            args.tls_key,
+            args.allow_remote,
+        )
+
+        tls_context = (
+            create_tls_context(
+                args.tls_cert,
+                args.tls_key,
+            )
+            if args.tls_cert else None
+        )
+
+        server = SecureDiagnosticsServer(
+            (bind, args.port),
+            handler,
+            tls_context=tls_context,
+            max_connections=args.max_connections,
+            connection_timeout=args.connection_timeout,
+        )
+
+    except (ValueError, OSError):
+        parser.error("Invalid or unavailable API transport")
+
+    def terminate(_signum, _frame):
+        raise KeyboardInterrupt
+
+    previous_handler = signal.signal(
+        signal.SIGTERM,
+        terminate,
+    )
+
+    try:
+        with server:
+            server.serve_forever(
+                poll_interval=0.25
+            )
+    except KeyboardInterrupt:
+        pass
+    finally:
+        signal.signal(
+            signal.SIGTERM,
+            previous_handler,
+        )
 
 
 if __name__ == "__main__":
