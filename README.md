@@ -84,7 +84,7 @@ and install it into a dedicated virtual environment.
 
 ```sh
 python3 -m venv .venv
-.venv/bin/python -m pip install ./linux_dnat_bridge-0.5.0rc1-py3-none-any.whl
+.venv/bin/python -m pip install ./linux_dnat_bridge-0.5.0-py3-none-any.whl
 .venv/bin/linux-dnat-bridge --version
 ```
 
@@ -99,36 +99,82 @@ and adjust addresses and ports to your environment.
 
 ## Home Assistant
 
-Target compatibility: Home Assistant 2026.11 or newer.
+Monitor Linux DNAT Bridge directly from Home Assistant.
 
-Requires a trusted HTTPS certificate, persistent host
-identity and a read-only API token.
+**Minimum Home Assistant version: 2026.11.0.**
+
+### Installation
+
+The repository provides a native custom integration
+with HACS-compatible metadata.
+
+Repository:
+
+https://github.com/ChristophKomenda/linux-dnat-bridge
+
+Category: Integration.
+
+Add the repository through the custom repository
+installation mechanism supported by your Home Assistant
+distribution environment.
+
+Select release v0.5.0 and restart Home Assistant.
+
+Navigate to Settings, Devices & services, Add integration,
+and search for Linux DNAT Bridge.
+
+A running Linux DNAT Bridge HTTPS diagnostics API,
+trusted certificate, persistent host identity and
+read-only API token are required.
+
+The custom integration does not install the Linux host
+service or modify firewall rules.
 
 See the [integration documentation](docs/home-assistant.md)
 and [dashboard setup guide](docs/dashboard.md).
 
-HACS-compatible metadata is included.
-Full HACS installation validation remains pending.
+Default catalog inclusion is pending.
+Actual HACS installation has not yet been validated.
 
 ## Quality and validation
 
-The release candidate builds on:
-
 | Validation area | Checks |
 |---|---:|
-| Linux core regression | 152 |
+| Linux core regression | 155 |
 | Home Assistant client contract | 20 |
 | Frontend contract | 18 |
-| Initial HA runtime validation | 28 |
-| Chromium browser validation | 72 |
-| Dashboard HA runtime regression | 14 |
+| Extended cross-version runtime | 58 |
+| Total | 251 |
 
-Runtime and browser counts include repeated checks
-across supported test environments.
+The total includes repeated test executions across
+different environments and is not a unique test count.
 
-Validation evidence:
+### Verified Home Assistant behavior
 
-- [Home Assistant runtime](docs/validation/home-assistant-runtime.md)
+- Independent multi-host identities.
+- Dynamic discovery from 46 to 70 entities.
+- API outage isolation and automatic recovery.
+- Restart persistence.
+- Duplicate host rejection.
+- Host identity protection.
+- Reconfiguration and reload.
+- Entity and device registry cleanup.
+- Automatic reauthentication after token rotation.
+- Dashboard static resource integrity.
+
+Extended runtime validation passed on Home Assistant
+Container 2026.11.1 and 2026.12.0 on ARM64.
+
+SQLite connection lifecycle regression testing passed
+without the previously observed ResourceWarnings.
+
+### Validation evidence
+
+- [Extended runtime evidence](docs/validation/extended-runtime-reliability.md)
+- [HA 2026.11.1 results](docs/validation/extended-runtime-2026.11.1.json)
+- [HA 2026.12.0 results](docs/validation/extended-runtime-2026.12.0.json)
+- [Reproducible runtime runner](tests_runtime/extended/README.md)
+- [Initial HA runtime](docs/validation/home-assistant-runtime.md)
 - [Browser validation](docs/validation/dashboard-browser.json)
 - [Dashboard resource validation](docs/validation/dashboard-ha-runtime.json)
 
@@ -162,15 +208,24 @@ UDP diagnostics are unsupported.
 
 ## Release status
 
-v0.5.0-rc.1 is a release candidate.
+v0.5.0 is the stable Connectivity Intelligence
+and Home Assistant Edition.
 
-Home Assistant Container 2026.11.1 and 2026.12.0
-have been tested with synthetic observations on ARM64.
+The stable scope covers configuration validation,
+read-only inspection, connectivity diagnostics,
+historical intelligence and the native monitoring
+integration.
 
-HACS installation, Home Assistant OS, integrated
-Lovelace browser rendering, additional lifecycle
-tests and production service deployment remain
-separate validation requirements.
+The following remain outside the validated scope:
+
+- Actual HACS installation and default catalog admission.
+- Home Assistant OS runtime.
+- Integrated Lovelace browser rendering.
+- Live SQLite history through the HTTPS API.
+- Production service deployment.
+
+Experimental firewall mutation remains experimental
+and is not recommended for production migration.
 
 MQTT and Infrastructure NOC integration are
 planned for future development.
