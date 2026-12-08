@@ -1,4 +1,5 @@
 """Bounded, read-only connectivity probes and local history."""
+from contextlib import closing
 import argparse
 import json
 import socket
@@ -55,7 +56,7 @@ def diagnose(config, probe_fn=probe):
 
 
 def store(path, report):
-    with sqlite3.connect(path, timeout=5) as db:
+    with closing(sqlite3.connect(path, timeout=5)) as db, db:
         db.execute('CREATE TABLE IF NOT EXISTS observations (observed_at REAL NOT NULL, name TEXT NOT NULL, status TEXT NOT NULL, PRIMARY KEY(observed_at,name))')
         db.executemany('INSERT OR REPLACE INTO observations VALUES (?,?,?)', [(report['observed_at'], r['name'], r['status']) for r in report['redirects']])
         db.execute('DELETE FROM observations WHERE observed_at < ?', (report['observed_at']-30*86400,))
