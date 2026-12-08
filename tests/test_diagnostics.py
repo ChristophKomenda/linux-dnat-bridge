@@ -1,3 +1,4 @@
+from contextlib import closing
 import sqlite3
 import tempfile
 import unittest
@@ -28,7 +29,7 @@ class DiagnosticsTests(unittest.TestCase):
             report={'observed_at':100,'redirects':[{'name':'device','status':'both_unreachable'}]}
             store(path,report)
             store(path,report)
-            with sqlite3.connect(path) as db:
+            with closing(sqlite3.connect(path)) as db, db:
                 self.assertEqual(db.execute('SELECT count(*) FROM observations').fetchone()[0],1)
     def test_probe_errors(self):
         for error,status in [(TimeoutError(),'timeout'),(ConnectionRefusedError(),'refused'),(OSError(),'network_error')]:
