@@ -1,0 +1,155 @@
+{
+  "home_assistant": "2026.11.1",
+  "source_commit": "87f6ed6187d2936a760dcd31cf2657106ba12f1c",
+  "image_id": "sha256:e94c1077c709b1ef227d8d4650a7be864e84f1591a588ec251f29536eae9bfcb",
+  "architecture": "aarch64",
+  "total": 29,
+  "passed": 29,
+  "checks": [
+    {
+      "test": "Isolated Home Assistant authentication",
+      "status": "passed"
+    },
+    {
+      "test": "Host A configuration",
+      "status": "passed",
+      "entities": 23
+    },
+    {
+      "test": "Host B configuration",
+      "status": "passed",
+      "entities": 23
+    },
+    {
+      "test": "Multi-host entity identity isolation",
+      "status": "passed",
+      "entities": 46
+    },
+    {
+      "test": "Both hosts healthy",
+      "status": "passed"
+    },
+    {
+      "test": "Host A failure isolated from Host B",
+      "status": "passed"
+    },
+    {
+      "test": "Host A automatic recovery",
+      "status": "passed"
+    },
+    {
+      "test": "Independent dynamic discovery",
+      "status": "passed",
+      "host_a": 47,
+      "host_b": 23,
+      "total": 70
+    },
+    {
+      "test": "Existing entity identities preserved",
+      "status": "passed",
+      "original_entities": 46
+    },
+    {
+      "test": "Native dashboard resource integrity",
+      "status": "passed"
+    },
+    {
+      "test": "baseline",
+      "status": "passed",
+      "entities": 70,
+      "host_a": "healthy",
+      "host_b": "healthy",
+      "identities_preserved": true
+    },
+    {
+      "test": "outage",
+      "status": "passed",
+      "entities": 70,
+      "host_a": "unavailable",
+      "host_b": "healthy",
+      "identities_preserved": true
+    },
+    {
+      "test": "recovery",
+      "status": "passed",
+      "entities": 70,
+      "host_a": "healthy",
+      "host_b": "healthy",
+      "identities_preserved": true
+    },
+    {
+      "test": "restart",
+      "status": "passed",
+      "entities": 70,
+      "host_a": "healthy",
+      "host_b": "healthy",
+      "identities_preserved": true
+    },
+    {
+      "test": "Two independent config entries",
+      "status": "passed"
+    },
+    {
+      "test": "Duplicate host configuration rejected",
+      "status": "passed"
+    },
+    {
+      "test": "Invalid reconfiguration token rejected",
+      "status": "passed"
+    },
+    {
+      "test": "Wrong host identity rejected",
+      "status": "passed"
+    },
+    {
+      "test": "Valid reconfiguration preserves identities",
+      "status": "passed",
+      "entities": 70
+    },
+    {
+      "test": "Config entry reload preserves identities",
+      "status": "passed"
+    },
+    {
+      "test": "Independent device registry",
+      "status": "passed",
+      "host_a": 4,
+      "host_b": 2
+    },
+    {
+      "test": "Host removal preserves Host B",
+      "status": "passed",
+      "remaining_entities": 23
+    },
+    {
+      "test": "Removed host devices cleaned up",
+      "status": "passed"
+    },
+    {
+      "test": "Healthy baseline before token rotation",
+      "status": "passed",
+      "entities": 23
+    },
+    {
+      "test": "Automatic reauthentication triggered",
+      "status": "passed"
+    },
+    {
+      "test": "Invalid replacement token rejected",
+      "status": "passed"
+    },
+    {
+      "test": "Valid replacement token accepted",
+      "status": "passed"
+    },
+    {
+      "test": "Automatic recovery after reauthentication",
+      "status": "passed"
+    },
+    {
+      "test": "Config entry and entity identities preserved",
+      "status": "passed",
+      "entities": 23
+    }
+  ]
+}
