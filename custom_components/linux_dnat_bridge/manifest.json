@@ -5,13 +5,13 @@
     "@ChristophKomenda"
   ],
   "config_flow": true,
+  "dependencies": [
+    "http"
+  ],
   "documentation": "https://github.com/ChristophKomenda/linux-dnat-bridge",
   "integration_type": "hub",
   "iot_class": "local_polling",
   "issue_tracker": "https://github.com/ChristophKomenda/linux-dnat-bridge/issues",
   "requirements": [],
-  "version": "0.5.0-rc.1",
-  "dependencies": [
-    "http"
-  ]
+  "version": "0.5.0-rc.1"
 }
