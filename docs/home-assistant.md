@@ -2,7 +2,7 @@
 
 Native custom integration for Linux DNAT Bridge.
 
-Status: v0.5.0-rc.1 release candidate.
+Status: v0.5.0 stable monitoring integration.
 
 ## Architecture
 
@@ -15,7 +15,7 @@ The integration does not install or manage firewall rules.
 
 ## Requirements
 
-- Home Assistant 2026.11 or newer (target compatibility).
+- Home Assistant 2026.11.0 or newer.
 - Linux DNAT Bridge diagnostics API v1.
 - Connectivity Intelligence capability.
 - HTTPS with a certificate trusted by Home Assistant.
@@ -24,13 +24,34 @@ The integration does not install or manage firewall rules.
 
 No MQTT broker is required.
 
-## Installation preview
+## Installation
 
-The repository contains a HACS-compatible custom component
-layout. Home Assistant Container runtime validation has passed.
-Full HACS installation validation remains pending.
+This project is distributed as an independent custom
+integration with HACS-compatible repository metadata.
 
-Do not install this development version on production systems.
+Repository:
+
+https://github.com/ChristophKomenda/linux-dnat-bridge
+
+Category: Integration.
+
+Add the repository using the custom repository
+installation mechanism available in your environment.
+
+Select v0.5.0 and restart Home Assistant.
+
+Open Settings, Devices & services, Add integration,
+and select Linux DNAT Bridge.
+
+Enter the HTTPS API URL and the API bearer token.
+
+The certificate must be trusted by Home Assistant.
+
+The monitored Linux host must already run the
+compatible diagnostics API.
+
+Default catalog inclusion and actual HACS installation
+validation remain pending.
 
 ## Integration features
 
@@ -69,12 +90,31 @@ application health or device identity.
 
 Sample success rate is not continuous uptime.
 
-## Development limitations
+## Validated compatibility
 
-The current client contract tests do not replace full
-Home Assistant config-flow, coordinator and entity tests.
+Home Assistant Container:
 
-HAOS and Home Assistant Container runtime validation,
-certificate trust deployment, entity translations,
-device cleanup and HACS installation validation remain
-required before a stable release.
+- 2026.11.1 on ARM64: 29/29 extended runtime checks.
+- 2026.12.0 on ARM64: 29/29 extended runtime checks.
+
+Validated behavior includes multi-host discovery,
+outage recovery, restart persistence, reconfiguration,
+registry cleanup and automatic reauthentication.
+
+See the extended runtime reliability evidence in
+docs/validation/extended-runtime-reliability.md.
+
+## Validation limitations
+
+Actual HACS installation, Home Assistant OS,
+integrated Lovelace browser rendering and live
+SQLite history through the HTTPS API remain
+separate validation scopes.
+
+Synthetic connectivity observations do not establish
+production firewall correctness.
+
+Certificate trust must be configured appropriately
+for each deployment. Verification must remain enabled.
+
+The integration never performs firewall mutations.

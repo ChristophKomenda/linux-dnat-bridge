@@ -1,5 +1,6 @@
 """Verify release metadata consistency."""
 
+import json
 import pathlib
 import tomllib
 import unittest
@@ -24,4 +25,26 @@ class ReleaseMetadataTests(unittest.TestCase):
         self.assertRegex(
             __version__,
             r"^\d+\.\d+\.\d+(?:(?:a|b|rc)\d+)?$",
+        )
+
+    def test_manifest_version_consistency(self):
+        root = pathlib.Path(__file__).resolve().parents[1]
+
+        manifest = json.loads(
+            (root / "custom_components" /
+             "linux_dnat_bridge" /
+             "manifest.json").read_text()
+        )
+
+        expected = __version__
+        import re
+        expected = re.sub(
+            r"(a|b|rc)(\d+)$",
+            r"-\1.\2",
+            expected,
+        )
+
+        self.assertEqual(
+            manifest["version"],
+            expected,
         )

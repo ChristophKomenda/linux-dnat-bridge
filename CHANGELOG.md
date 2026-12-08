@@ -1,5 +1,63 @@
 # Changelog
 
+## 0.5.0
+
+Stable Connectivity Intelligence & Home Assistant Edition.
+
+### Added
+
+- Native Home Assistant custom integration.
+- Read-only HTTPS diagnostics API.
+- Bearer authentication and persistent host identity.
+- Historical connectivity intelligence.
+- Dynamic multi-host entity discovery.
+- Native connectivity dashboard.
+- HACS-compatible branding and metadata.
+- Automated HACS and Hassfest validation.
+- Reusable cross-version runtime test runner.
+- Machine-readable runtime validation evidence.
+
+### Fixed
+
+- Explicit Home Assistant HTTP dependency.
+- Hassfest manifest ordering.
+- SQLite diagnostics connection lifecycle.
+- SQLite connection closure on success and failure.
+
+### Reliability
+
+- Independent multi-host identities.
+- Complete API outage isolation and recovery.
+- Home Assistant restart persistence.
+- Duplicate and wrong-host configuration rejection.
+- Reconfiguration and reload.
+- Entity and device registry cleanup.
+- Automatic reauthentication following token rotation.
+
+### Validation
+
+- 155 Linux core regression tests.
+- 20 Home Assistant client contract tests.
+- 18 frontend contract tests.
+- 58 extended runtime checks across two HA versions.
+- Home Assistant Container 2026.11.1 and 2026.12.0.
+- ARM64 isolated Docker environments.
+- Zero previously observed SQLite ResourceWarnings
+  in the strict local regression run.
+
+### Scope and limitations
+
+Actual HACS installation, default catalog admission,
+HAOS, integrated Lovelace rendering and live SQLite
+history through HTTPS remain outside the validated scope.
+
+Experimental native nftables mutation remains
+experimental and is not recommended for production
+migration.
+
+No production deployments were performed.
+
+
 ## 0.5.0rc1
 
 Connectivity Intelligence & Home Assistant Edition.
