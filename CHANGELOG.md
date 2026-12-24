@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.5.1
+
+Maintenance release addressing HACS documentation review feedback
+([hacs/default#16172](https://github.com/hacs/default/pull/16172)).
+
+### Documentation
+
+- Clarify HACS/Marketplace installation, including the custom repository fallback.
+- Document integration setup, the HTTPS server URL and read-only API token.
+- Remove outdated HACS installation status notes from the current documentation.
+- Update installation examples and release references to v0.5.1.
+
+### Maintenance
+
+- Synchronize Python package and Home Assistant integration versions to 0.5.1.
+- No runtime behavior, API contract, dependencies or security settings changed.
+- No new physical installation or production deployment was performed.
+
+Historical v0.5.0 runtime evidence describes the tested revision;
+this release does not claim new hardware or Home Assistant OS validation.
+
 ## 0.5.0
 
 Stable Connectivity Intelligence & Home Assistant Edition.
