@@ -2,7 +2,7 @@
 
 Native custom integration for Linux DNAT Bridge.
 
-Status: v0.5.0 stable monitoring integration.
+Status: v0.5.1 stable monitoring integration.
 
 ## Architecture
 

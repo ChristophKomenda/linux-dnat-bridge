@@ -84,7 +84,7 @@ and install it into a dedicated virtual environment.
 
 ```sh
 python3 -m venv .venv
-.venv/bin/python -m pip install ./linux_dnat_bridge-0.5.0-py3-none-any.whl
+.venv/bin/python -m pip install ./linux_dnat_bridge-0.5.1-py3-none-any.whl
 .venv/bin/linux-dnat-bridge --version
 ```
 
@@ -201,7 +201,7 @@ UDP diagnostics are unsupported.
 
 ## Release status
 
-v0.5.0 is the stable Connectivity Intelligence
+v0.5.1 is the stable Connectivity Intelligence
 and Home Assistant Edition.
 
 The stable scope covers configuration validation,
