@@ -26,32 +26,24 @@ No MQTT broker is required.
 
 ## Installation
 
-This project is distributed as an independent custom
-integration with HACS-compatible repository metadata.
-
-Repository:
-
-https://github.com/ChristophKomenda/linux-dnat-bridge
-
-Category: Integration.
-
-Add the repository using the custom repository
-installation mechanism available in your environment.
-
-Select v0.5.0 and restart Home Assistant.
-
-Open Settings, Devices & services, Add integration,
-and select Linux DNAT Bridge.
-
-Enter the HTTPS API URL and the API bearer token.
+1. Open HACS (Marketplace in Home Assistant 2026.11 and newer).
+2. Search for **Linux DNAT Bridge** and open the integration.
+   If it is not listed, open the three-dot menu in HACS,
+   select **Custom repositories**, add
+   `https://github.com/ChristophKomenda/linux-dnat-bridge`
+   with category **Integration**, and search again.
+3. Select **Download**, confirm the latest stable release,
+   and wait for the download to finish.
+4. Restart Home Assistant.
+5. Go to **Settings → Devices & services → Add integration**
+   and select **Linux DNAT Bridge**.
+6. Enter the **HTTPS server URL** and read-only **API token**,
+   then submit the configuration.
 
 The certificate must be trusted by Home Assistant.
 
 The monitored Linux host must already run the
 compatible diagnostics API.
-
-Default catalog inclusion and actual HACS installation
-validation remain pending.
 
 ## Integration features
 
@@ -106,9 +98,8 @@ docs/validation/extended-runtime-reliability.md.
 
 ## Validation limitations
 
-Actual HACS installation, Home Assistant OS,
-integrated Lovelace browser rendering and live
-SQLite history through the HTTPS API remain
+Home Assistant OS, integrated Lovelace browser rendering
+and live SQLite history through the HTTPS API remain
 separate validation scopes.
 
 Synthetic connectivity observations do not establish

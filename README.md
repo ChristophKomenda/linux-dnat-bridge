@@ -105,23 +105,19 @@ Monitor Linux DNAT Bridge directly from Home Assistant.
 
 ### Installation
 
-The repository provides a native custom integration
-with HACS-compatible metadata.
-
-Repository:
-
-https://github.com/ChristophKomenda/linux-dnat-bridge
-
-Category: Integration.
-
-Add the repository through the custom repository
-installation mechanism supported by your Home Assistant
-distribution environment.
-
-Select release v0.5.0 and restart Home Assistant.
-
-Navigate to Settings, Devices & services, Add integration,
-and search for Linux DNAT Bridge.
+1. Open HACS (Marketplace in Home Assistant 2026.11 and newer).
+2. Search for **Linux DNAT Bridge** and open the integration.
+   If it is not listed, open the three-dot menu in HACS,
+   select **Custom repositories**, add
+   `https://github.com/ChristophKomenda/linux-dnat-bridge`
+   with category **Integration**, and search again.
+3. Select **Download**, confirm the latest stable release,
+   and wait for the download to finish.
+4. Restart Home Assistant.
+5. Go to **Settings → Devices & services → Add integration**
+   and select **Linux DNAT Bridge**.
+6. Enter the **HTTPS server URL** and read-only **API token**,
+   then submit the configuration.
 
 A running Linux DNAT Bridge HTTPS diagnostics API,
 trusted certificate, persistent host identity and
@@ -132,9 +128,6 @@ service or modify firewall rules.
 
 See the [integration documentation](docs/home-assistant.md)
 and [dashboard setup guide](docs/dashboard.md).
-
-Default catalog inclusion is pending.
-Actual HACS installation has not yet been validated.
 
 ## Quality and validation
 
@@ -218,7 +211,6 @@ integration.
 
 The following remain outside the validated scope:
 
-- Actual HACS installation and default catalog admission.
 - Home Assistant OS runtime.
 - Integrated Lovelace browser rendering.
 - Live SQLite history through the HTTPS API.
