@@ -154,7 +154,7 @@ class BridgeConfigFlow(
         return BridgeOptionsFlow()
 
 
-class BridgeOptionsFlow(config_entries.OptionsFlow):
+class BridgeOptionsFlow(config_entries.OptionsFlowWithReload):
 
     async def async_step_init(self, user_input=None):
         if user_input is not None:
