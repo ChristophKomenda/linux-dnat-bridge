@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.5.2
+
+Maintenance release addressing the follow-up HACS review ([hacs/default#16172](https://github.com/hacs/default/pull/16172)).
+
+- Use Home Assistant OptionsFlowWithReload for native options reloads.
+- Remove the redundant config entry update listener to avoid duplicate reloads during reauthentication and reconfiguration.
+- Synchronize package and integration versions to 0.5.2.
+- No new physical or Home Assistant OS runtime validation is claimed.
+
 ## 0.5.1
 
 Maintenance release addressing HACS documentation review feedback
