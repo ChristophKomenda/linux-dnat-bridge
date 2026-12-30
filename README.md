@@ -8,6 +8,12 @@ connectivity diagnostics and infrastructure intelligence.
 Keep track of legacy endpoint connectivity when
 devices move between private networks.
 
+[![Open in HACS / Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=ChristophKomenda&repository=linux-dnat-bridge&category=integration)
+
+**Linux DNAT Bridge** is included in the [HACS default catalog](https://github.com/hacs/default/pull/16172). The native integration requires a running Linux host diagnostics API over trusted HTTPS and a read-only token. HACS does not install the host service or modify firewall rules.
+
+[Host quick start](#quick-start) · [Home Assistant setup](#home-assistant)
+
 [Releases](https://github.com/ChristophKomenda/linux-dnat-bridge/releases)
 · [Home Assistant](docs/home-assistant.md)
 · [Dashboard](docs/dashboard.md)
