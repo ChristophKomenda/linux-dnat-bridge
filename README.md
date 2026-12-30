@@ -19,6 +19,9 @@ devices move between private networks.
 · [Dashboard](docs/dashboard.md)
 · [Security](SECURITY.md)
 
+[![CI](https://github.com/ChristophKomenda/linux-dnat-bridge/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ChristophKomenda/linux-dnat-bridge/actions/workflows/ci.yml)
+[![HACS & Hassfest](https://github.com/ChristophKomenda/linux-dnat-bridge/actions/workflows/hacs-validation.yml/badge.svg?branch=main)](https://github.com/ChristophKomenda/linux-dnat-bridge/actions/workflows/hacs-validation.yml)
+
 ## Stay connected. Stay aware. Stay prepared.
 
 - **Preserve connectivity:** plan host-local IPv4
